@@ -26,11 +26,17 @@ def pickleRead(path):
     with open(path, 'rb') as f:
         return pickle.load(f)
 
+# 自然排序返回匹配文件列表
 def find_files(wildcard): return natsort.natsorted(glob.glob(wildcard, recursive=True))
+# 图像 ↔ torch 张量 互转
 def t(array): return torch.Tensor(np.expand_dims(array.transpose([2, 0, 1]), axis=1).astype(np.float32)).cuda()
 def rgb(t): return ((t[:,0,:,:] if len(t.shape) == 4 else t).detach().cpu().numpy().transpose([1, 2, 0]))
 
 def load_pkls( path,nmax = -1,nmin = 0):
+    """
+    读取 pickle 列表（形如 [img0, img1, …]）
+    只保留 [nmin:nmax] 区间
+    """    
     assert os.path.isfile(path), path
     images = []
     with open(path, "rb") as f:
@@ -48,7 +54,10 @@ def dequant(img, num_bits=12):
     input: image with either int8 or float (range [0,1]) pixel values
     output: uniformly dequantized image with float (range [0,2**num_bits-1]) pixel values
     """   
-    
+    """
+    反量化：把 uint8 或 [0,1] float 映射到
+    [0, 2^num_bits-1] 并加均匀噪声，供流模型训练/推断
+    """
     if img.dtype == torch.uint8:
         img = img.float() # Already in [0,255]
     else:
@@ -67,6 +76,9 @@ def dequant_inverse(inputs, num_bits=12):
     input: uniformly dequantized image with float (range [0,2**num_bits-1]) pixel values
     output: image with float (range [0,1]) pixel values
     """
+    """
+    dequant 的逆：把带噪声的连续值重新 clamp 到 0~1
+    """
     # Discretize the pixel values.
     
     inputs = torch.floor(inputs)
@@ -76,6 +88,7 @@ def dequant_inverse(inputs, num_bits=12):
     return inputs
 
 def min_max(img):
+    """简单 min-max 归一化到 0~1"""
     """
     input: image with float32 pixel values
     output: min-max normalized image with float32 (range [0,1]) pixel values
@@ -85,20 +98,39 @@ def min_max(img):
     return torch.from_numpy(img_normalized)
 
 def sobel(image):
+    """
+    返回 (幅值, |dx|, |dy|)
+    幅值 shape = (H,W,1) 方便后续广播
+    """
     dx = cv2.Sobel(image,cv2.CV_64F,1,0,3)
     dy = cv2.Sobel(image,cv2.CV_64F,0,1,3)
     lr = np.expand_dims(cv2.magnitude(dx,dy),2)
     return lr, np.abs(dx), np.abs(dy)
 
 def BlindHarmony(img,model,alpha,beta_fidel,beta_grad,num,init,gt):
-    with torch.no_grad():
+"""
+    用归一化流先验做 MR 图像强度一致性（harmonization）.
+    核心思想：在 latent space 做梯度步 + 保真项，再映射回图像域.
 
+    参数
+    ----
+    img   : (H,W,C) 待 harmonize 的图像（已归一化）
+    model : 预训练 Glow-like 流模型
+    alpha : latent 步长衰减系数
+    beta_fidel : 数据保真权重
+    beta_grad  : 梯度平滑权重
+    num   : 迭代次数
+    init  : 初始图像（可给参考平均图）
+    gt    : 仅作占位，未使用
+    """    
+    with torch.no_grad():
+        # 1) 计算 Sobel 梯度掩膜：低梯度且强度>0.05 的像素视为“平坦区”
         _,dx,dy = sobel(img)
         Gmx = (dx<np.percentile(dx,30,axis=(0,1), keepdims=True))*(img >.05)
         Gmy = (dy<np.percentile(dy,30,axis=(0,1), keepdims=True))*(img >.05)
         sr_0 = init
         z, logabsdet = model._transform(dequant(t(sr_0)), context=None)
-
+        # 2) 初始图像 -> latent
         sr = sr_0
         for temperature in range(0, num):
             dx = Gmx*cv2.Sobel(sr,cv2.CV_64F,1,0,3)

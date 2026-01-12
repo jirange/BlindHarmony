@@ -92,11 +92,13 @@ def get_data(dataset, num_bits, train=True, valid_frac=None):
 
         if train:
             train_dataset = data.ADNI(
-                path="/fast_storage/hwihun/pkls_BH/folder35177_train.pklv4",
+                # path="/fast_storage/hwihun/pkls_BH/folder35177_train.pklv4",
+                path = "/home/lengjingcheng/codes/BlindHarmony/data/ADNI/144-176/folder35177_train.pklv4",
                 transform=Preprocess(num_bits)
             )
             valid_dataset = data.ADNI(
-                path="/fast_storage/hwihun/pkls_BH/folder35177_val.pklv4",
+                # path="/fast_storage/hwihun/pkls_BH/folder35177_val.pklv4",
+                path = "/home/lengjingcheng/codes/BlindHarmony/data/ADNI/144-176/folder35177_val.pklv4",
                 transform=Preprocess(num_bits)
             )
             '''
@@ -110,9 +112,29 @@ def get_data(dataset, num_bits, train=True, valid_frac=None):
         else:
             # use validation data as test data & set a part of the train data as val data
             test_dataset = data.ADNI(
-                path="/fast_storage/hwihun/pkls_BH/folder35177_test.pklv4",
+                # path="/fast_storage/hwihun/pkls_BH/folder35177_test.pklv4",
+                path="/home/lengjingcheng/codes/BlindHarmony/data/ADNI/144-176/folder35177_test.pklv4",
                 transform=Preprocess(num_bits)
             )
+
+    elif dataset == 'SALD':
+        print("加载的是我 SALD")
+        c, h, w = (1, 144, 176)
+        if train:
+            train_dataset = data.ADNI(
+                path="./data/SALD/144-176/top100/folder35177_train.pklv4",  # 70名受试者的切片
+                transform=Preprocess(num_bits)
+            )
+            valid_dataset = data.ADNI(
+                path="./data/SALD/144-176/top100/folder35177_val.pklv4",    # 10名受试者的切片
+                transform=Preprocess(num_bits)
+            )
+        else:
+            test_dataset = data.ADNI(
+                path="./data/SALD/144-176/top100/folder35177_test.pklv4",   # 20名受试者的切片
+                transform=Preprocess(num_bits)
+            )
+
 
     elif dataset == 'BRATS':
         # root = dataset_root('ADNI')

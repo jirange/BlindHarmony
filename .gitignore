@@ -1,0 +1,22 @@
+# Python缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 模型检查点和日志
+checkpoints/
+runs/*/*.pt
+*.zip
+
+# 数据文件夹（不提交）
+data/ADNI/
+data/SALD/
+data/__pycache__/
+
+# 临时文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 推理结果数据
+inf_real_data/
