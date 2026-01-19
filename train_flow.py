@@ -49,7 +49,7 @@ torch.multiprocessing.set_start_method("spawn", force=True)
 @ex.config
 def config():
     # Dataset
-    dataset = "SALD" #"SALD"ADNI
+    dataset = "SALD-allsub493" #"SALD"ADNI
     num_workers = 1
     valid_frac = 0.01
 
@@ -383,7 +383,8 @@ def train_flow_ori(flow, train_dataset, val_dataset, dataset_dims, device,
     for step, (batch, _) in enumerate(load_num_batches(loader=train_loader,
                                                        num_batches=num_batches),
                                       start=start_step):
-        if step == 0:
+        # if step == 0: 
+        if start_time is None:          # 第一次进入循环就计时  断点续传时候：TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
             start_time = time.time() # Runtime estimate will be more accurate if set here.
 
         flow.train()

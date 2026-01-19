@@ -1,0 +1,193 @@
+{
+  "artifacts": [],
+  "command": "main",
+  "experiment": {
+    "base_dir": "/home/lengjingcheng/codes/BlindHarmony",
+    "dependencies": [
+      "matplotlib==3.7.1",
+      "numpy==1.23.5",
+      "sacred==0.8.4",
+      "tensorboardX==2.6",
+      "torch==2.9.1",
+      "torchvision==0.24.1",
+      "tqdm==4.65.0"
+    ],
+    "mainfile": "train_flow.py",
+    "name": "decomposition-flows-images",
+    "repositories": [
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      },
+      {
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
+        "dirty": true,
+        "url": "https://github.com/jirange/BlindHarmony.git"
+      }
+    ],
+    "sources": [
+      [
+        "data/base.py",
+        "_sources/base_2228ea239c732425e3c5f7669a35c3c2.py"
+      ],
+      [
+        "experiments/autils.py",
+        "_sources/autils_e43cdc211d0121f3206833ce4552a5d8.py"
+      ],
+      [
+        "experiments/images_data.py",
+        "_sources/images_data_a15afd6458d8cb149b0151652b0ac8ec.py"
+      ],
+      [
+        "nde/__init__.py",
+        "_sources/__init___d41d8cd98f00b204e9800998ecf8427e.py"
+      ],
+      [
+        "nde/distributions/__init__.py",
+        "_sources/__init___2c57e6a8fd2008e54b94881583945cad.py"
+      ],
+      [
+        "nde/flows/__init__.py",
+        "_sources/__init___2c8883981f704f82b8f346ec34c1fffb.py"
+      ],
+      [
+        "nde/transforms/__init__.py",
+        "_sources/__init___26b13fb02910333567bae3b16c714298.py"
+      ],
+      [
+        "nn/__init__.py",
+        "_sources/__init___b6e0179caf139f61015629d39dcd5f87.py"
+      ],
+      [
+        "optim/__init__.py",
+        "_sources/__init___241aa784b106112490858895fcd5ce24.py"
+      ],
+      [
+        "train_flow.py",
+        "_sources/train_flow_e7ecb71215b5164d794d5746638d83a5.py"
+      ],
+      [
+        "utils/__init__.py",
+        "_sources/__init___ec39126ed7e907134bb97bcb5cd9995a.py"
+      ]
+    ]
+  },
+  "heartbeat": "2026-01-13T09:01:55.963316",
+  "host": {
+    "ENV": {},
+    "cpu": "Intel(R) Xeon(R) Silver 4314 CPU @ 2.40GHz",
+    "gpus": {
+      "driver_version": "575.51.03",
+      "gpus": [
+        {
+          "model": "NVIDIA GeForce RTX 4090",
+          "persistence_mode": false,
+          "total_memory": 24564
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4090",
+          "persistence_mode": false,
+          "total_memory": 24564
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4090",
+          "persistence_mode": false,
+          "total_memory": 24564
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4090",
+          "persistence_mode": false,
+          "total_memory": 24564
+        }
+      ]
+    },
+    "hostname": "expm7",
+    "os": [
+      "Linux",
+      "Linux-5.15.0-100-generic-x86_64-with-glibc2.31"
+    ],
+    "python_version": "3.10.10"
+  },
+  "meta": {
+    "command": "main",
+    "config_updates": {},
+    "named_configs": [],
+    "options": {
+      "--beat-interval": null,
+      "--capture": null,
+      "--comment": null,
+      "--debug": false,
+      "--enforce_clean": false,
+      "--file_storage": null,
+      "--force": false,
+      "--help": false,
+      "--id": null,
+      "--loglevel": null,
+      "--mongo_db": null,
+      "--name": null,
+      "--pdb": false,
+      "--print-config": false,
+      "--priority": null,
+      "--queue": false,
+      "--s3": null,
+      "--sql": null,
+      "--tiny_db": null,
+      "--unobserved": false,
+      "COMMAND": null,
+      "UPDATE": [],
+      "help": false,
+      "with": false
+    }
+  },
+  "resources": [],
+  "result": null,
+  "start_time": "2026-01-13T04:15:51.110564",
+  "status": "COMPLETED",
+  "stop_time": "2026-01-13T09:01:53.949486"
+}

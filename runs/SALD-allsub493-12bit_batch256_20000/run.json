@@ -16,59 +16,59 @@
     "name": "decomposition-flows-images",
     "repositories": [
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       },
       {
-        "commit": "be5e074e0ca74d60ad5b6833189f2113368eb012",
+        "commit": "518df3647e4ba681cb687efb4d8361e8fb2dc51f",
         "dirty": true,
-        "url": "https://github.com/SNU-LIST/BlindHarmony.git"
+        "url": "https://github.com/jirange/BlindHarmony.git"
       }
     ],
     "sources": [
@@ -82,7 +82,7 @@
       ],
       [
         "experiments/images_data.py",
-        "_sources/images_data_868682df626572fae650d59b2cc38c4c.py"
+        "_sources/images_data_a15afd6458d8cb149b0151652b0ac8ec.py"
       ],
       [
         "nde/__init__.py",
@@ -110,7 +110,7 @@
       ],
       [
         "train_flow.py",
-        "_sources/train_flow_1f2ecc55a64df4c72c021bad2234604d.py"
+        "_sources/train_flow_f4126c3f0e94483862b8a8f5dc143177.py"
       ],
       [
         "utils/__init__.py",
@@ -118,7 +118,7 @@
       ]
     ]
   },
-  "heartbeat": "2026-01-11T16:23:56.667056",
+  "heartbeat": "2026-01-14T00:16:18.555148",
   "host": {
     "ENV": {},
     "cpu": "Intel(R) Xeon(R) Silver 4314 CPU @ 2.40GHz",
@@ -156,7 +156,10 @@
   },
   "meta": {
     "command": "main",
-    "config_updates": {},
+    "config_updates": {
+      "num_steps": 20000,
+      "run_descr": "12bit_batch256_20000"
+    },
     "named_configs": [],
     "options": {
       "--beat-interval": null,
@@ -180,14 +183,17 @@
       "--tiny_db": null,
       "--unobserved": false,
       "COMMAND": null,
-      "UPDATE": [],
+      "UPDATE": [
+        "num_steps=20000",
+        "run_descr=12bit_batch256_20000"
+      ],
       "help": false,
-      "with": false
+      "with": true
     }
   },
   "resources": [],
   "result": null,
-  "start_time": "2026-01-11T16:01:13.237133",
-  "status": "INTERRUPTED",
-  "stop_time": "2026-01-11T16:23:56.670838"
+  "start_time": "2026-01-13T15:09:49.276429",
+  "status": "COMPLETED",
+  "stop_time": "2026-01-14T00:16:16.552072"
 }

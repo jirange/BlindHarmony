@@ -164,28 +164,30 @@ def to_pklv4(obj, path, vebose=False):
     if vebose:
         print("Wrote {}".format(path))
         
-# def gen_sc(pckl_sc,ze,batch):
-    
-#     img_sc = np.zeros((pckl_sc[0].shape[0],pckl_sc[0].shape[1],batch))
-#     for i in range(batch):
-#         tmp = (pckl_sc[i+batch*ze])
-#         img_sc[:,:,i:i+1] = (tmp-np.min(tmp))/(np.max(tmp)-np.min(tmp))
+def gen_sc(pckl_sc,ze,batch):
+    h, w = pckl_sc[0].shape[:2]
+    gt = np.zeros((h, w, batch))
+    img_sc = np.zeros((h, w, batch))    
+    # img_sc = np.zeros((pckl_sc[0].shape[0],pckl_sc[0].shape[1],batch))
+    for i in range(batch):
+        tmp = (pckl_sc[i+batch*ze])
+        img_sc[:,:,i:i+1] = (tmp-np.min(tmp))/(np.max(tmp)-np.min(tmp))
         
-#     return img_sc
+    return img_sc,gt
 
 # ValueError: could not broadcast input array from shape (213,147) into shape (213,147,1)
 # ValueError: too many values to unpack (expected 2)
-def gen_sc(pckl_sc, ze, batch):
-    h, w = pckl_sc[0].shape[:2]
-    gt = np.zeros((h, w, batch))
-    img_sc = np.zeros((h, w, batch))
-    for i in range(batch):
-        tmp = pckl_sc[i + batch * ze]
-        tmp = (tmp - np.min(tmp)) / (np.max(tmp) - np.min(tmp))
-        gt[:, :, i:i+1] = tmp[..., np.newaxis]          # 原始归一化
-        img_sc[:, :, i:i+1] = tmp[..., np.newaxis]      # 先复制，再下面可做 gamma/exp
-    # 这里示例不做额外非线性，如需可再改
-    return img_sc, gt
+# def gen_sc(pckl_sc, ze, batch):
+#     h, w = pckl_sc[0].shape[:2]
+#     gt = np.zeros((h, w, batch))
+#     img_sc = np.zeros((h, w, batch))
+#     for i in range(batch):
+#         tmp = pckl_sc[i + batch * ze]
+#         tmp = (tmp - np.min(tmp)) / (np.max(tmp) - np.min(tmp))
+#         gt[:, :, i:i+1] = tmp[..., np.newaxis]          # 原始归一化
+#         img_sc[:, :, i:i+1] = tmp[..., np.newaxis]      # 先复制，再下面可做 gamma/exp
+#     # 这里示例不做额外非线性，如需可再改
+#     return img_sc, gt
 
 # os.environ["CUDA_VISIBLE_DEVICES"]='0'
 
@@ -202,7 +204,7 @@ c = 1  # MRI单通道不变
 # run_dir = '/home/hwihun/blindharmony/nsf/runs/images/ADNI-12bit_batch256'
 # todo 检查点路径
 # run_dir = '/home/lengjingcheng/codes/BlindHarmony/checkpoints'
-run_dir = '/home/lengjingcheng/codes/BlindHarmony/checkpoints'
+run_dir = '/home/lengjingcheng/codes/BlindHarmony/runs/SALD-12bit_batch128_acc2'
 flow_checkpoint = run_dir + '/flow_best.pt'
 conf_path = run_dir + '/config.json'
 
@@ -222,7 +224,8 @@ model.eval()
 # 加载 1000 张目标域切片，归一化后求平均，最终得到 [144,176,50] 的平均图像。
 # pckl_tr = load_pkls('/fast_storage/hwihun/pkls/folder35177_resample_train.pklv4',1000,0)
 # 加载我的目标域数据
-pckl_tr = load_pkls('./data/SALD/144-176/target_train.pklv4',1000,0)
+# pckl_tr = load_pkls('./data/SALD/144-176/target_train.pklv4',1000,0)
+pckl_tr = load_pkls('./data/SALD/144-176/top100/folder35177_train.pklv4',1000,0)
 
 # ref = np.zeros([144, 176, 50])
 # 改为：基于自动获取的h/w创建ref
@@ -246,10 +249,11 @@ beta_fidel = 1e3
 beta_grad = 1e-3
 init_val = 'mean'
 
-name = '0'
+name = 'SALD-12bit_batch128_acc2-SALDtest'
 # 源域测试数据（4 个真实源域图像，对应论文 4.4 节 “Real-world data application”）
 # pckl_sc = load_pkls(f'/fast_storage/hwihun/pkls_BH/folder{name}_test_paired_source.pklv4')
-pckl_sc = load_pkls("./data/SALD/144-176/source_test.pklv4")  # 加载我的源域数据
+pckl_sc = load_pkls("./data/SALD/144-176/top100/source_test.pklv4")  # 加载我的源域数据
+# pckl_sc = load_pkls("./data/ADNI/144-176/source_test.pklv4")  # 加载我的源域数据
 imgs_har = []
 for ze in tqdm(range(int(len(pckl_sc)/batch))):
     img_sc,gt = gen_sc(pckl_sc,ze,batch)

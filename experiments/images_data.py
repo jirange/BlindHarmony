@@ -134,7 +134,23 @@ def get_data(dataset, num_bits, train=True, valid_frac=None):
                 path="./data/SALD/144-176/top100/folder35177_test.pklv4",   # 20名受试者的切片
                 transform=Preprocess(num_bits)
             )
-
+    elif dataset == 'SALD-allsub493':
+        print("加载的是我 SALD allsub493")
+        c, h, w = (1, 144, 176)
+        if train:
+            train_dataset = data.ADNI(
+                path="./data/SALD/144-176/all493/folder35177_train.pklv4",  # 70名受试者的切片
+                transform=Preprocess(num_bits)
+            )
+            valid_dataset = data.ADNI(
+                path="./data/SALD/144-176/all493/folder35177_val.pklv4",    # 10名受试者的切片
+                transform=Preprocess(num_bits)
+            )
+        else:
+            test_dataset = data.ADNI(
+                path="./data/SALD/144-176/all493/folder35177_val.pklv4",   # 20名受试者的切片
+                transform=Preprocess(num_bits)
+            )
 
     elif dataset == 'BRATS':
         # root = dataset_root('ADNI')

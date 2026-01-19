@@ -1,0 +1,31 @@
+INFO - decomposition-flows-images - Running command 'main'
+INFO - decomposition-flows-images - Started run with ID "ADNI-12bit_batch256-1"
+/home/lengjingcheng/miniconda3/envs/BlindHarmony/lib/python3.10/site-packages/torch/__init__.py:1275: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+INFO - set_device - Current cuda device: 0
+INFO - set_device - Using all 2 GPUs available
+INFO - main - Training dataset size: 13361
+INFO - main - Validation dataset size: 1909
+INFO - main - Image dimensions: 1x144x176
+INFO - create_flow - There are 14486534 trainable parameters in this model.
+INFO - train_flow_ori - Starting training...
+/home/lengjingcheng/miniconda3/envs/BlindHarmony/lib/python3.10/site-packages/torch/optim/lr_scheduler.py:1090: UserWarning: To get the last learning rate computed by the scheduler, please use `get_last_lr()`.
+  _warn_get_lr_called_within_step(self)
+INFO - train_flow_ori - It: 0/10000 loss: 12.995 [00:04<..., 0.00it/s]
+/home/lengjingcheng/codes/BlindHarmony/nde/transforms/lu.py:83: UserWarning: torch.triangular_solve is deprecated in favor of torch.linalg.solve_triangularand will be removed in a future PyTorch release.
+torch.linalg.solve_triangular has its arguments reversed and does not return a copy of one of the inputs.
+X = torch.triangular_solve(B, A).solution
+should be replaced with
+X = torch.linalg.solve_triangular(A, B). (Triggered internally at /pytorch/aten/src/ATen/native/BatchLinearAlgebra.cpp:2264.)
+  outputs, _ = torch.triangular_solve(outputs.t(), lower, upper=False, unitriangular=True)
+INFO - train_flow_ori - It: 10/10000 loss: 10.122 [00:20<5:33:16, 0.50it/s]
+INFO - train_flow_ori - It: 20/10000 loss: 9.577 [00:33<4:42:01, 0.59it/s]
+INFO - train_flow_ori - It: 30/10000 loss: 8.647 [00:47<4:24:17, 0.63it/s]
+INFO - train_flow_ori - It: 40/10000 loss: 8.522 [01:01<4:14:19, 0.65it/s]
+INFO - train_flow_ori - It: 50/10000 loss: 8.808 [01:15<4:09:57, 0.66it/s]
+INFO - train_flow_ori - It: 60/10000 loss: 9.318 [01:28<4:05:21, 0.68it/s]
+INFO - train_flow_ori - It: 70/10000 loss: 8.160 [01:42<4:02:24, 0.68it/s]
+INFO - train_flow_ori - It: 80/10000 loss: 8.538 [01:56<4:00:38, 0.69it/s]
+INFO - train_flow_ori - It: 90/10000 loss: 8.141 [02:09<3:58:21, 0.69it/s]
+INFO - train_flow_ori - It: 100/10000 loss: 8.549 [02:23<3:56:40, 0.70it/s]
+INFO - train_flow_ori - It: 110/10000 loss: 7.828 [02:46<4:09:23, 0.66it/s]

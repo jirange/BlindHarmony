@@ -15,6 +15,9 @@ from tqdm import tqdm
 import nde.flows, nde.transforms
 import json
 from flow_model import  create_flow
+
+import cv2 # NameError: name 'cv2' is not defined
+
 class Dict2Class(object):
       
     def __init__(self, my_dict):
@@ -108,7 +111,7 @@ def sobel(image):
     return lr, np.abs(dx), np.abs(dy)
 
 def BlindHarmony(img,model,alpha,beta_fidel,beta_grad,num,init,gt):
-"""
+    """
     用归一化流先验做 MR 图像强度一致性（harmonization）.
     核心思想：在 latent space 做梯度步 + 保真项，再映射回图像域.
 
@@ -195,9 +198,22 @@ def to_pklv4(obj, path, vebose=False):
         print("Wrote {}".format(path))
 
 
-os.environ["CUDA_VISIBLE_DEVICES"]='1'
+import argparse
+parser = argparse.ArgumentParser(description="BlindHarmony_simulated_data")
+parser.add_argument("--run_dir", default='./runs/SALD-allsub493-12bit_batch256-5',
+                   help="experiment run directory")
+parser.add_argument("--mode",    default='gamma07',
+                   help="mode tag (gamma value or any string)")
+args = parser.parse_args()
+
+# os.environ["CUDA_VISIBLE_DEVICES"]='1'
 c,h,w = 1,144,176
-run_dir = '/home/hwihun/blindharmony/nsf/runs/images/ADNI-12bit_batch256'
+# run_dir = '/home/hwihun/blindharmony/nsf/runs/images/ADNI-12bit_batch256'
+# run_dir = './checkpoints'
+# run_dir = './runs/SALD-12bit_batch256'
+# run_dir = './runs/SALD-allsub493-12bit_batch256-5'
+run_dir           = args.run_dir
+# run_dir = './runs/SALD-allsub493-12bit_batch256_20000'
 flow_checkpoint = run_dir + '/flow_best.pt'
 conf_path = run_dir + '/config.json'
 
@@ -210,12 +226,22 @@ torch.set_default_tensor_type('torch.cuda.FloatTensor')
 model = create_flow(c, h, w,flow_checkpoint, config).to(device)
 model.eval()
 
-pckl = load_pkls('/fast_storage/hwihun/pkls/folder35177_resample_val.pklv4',10000,0)
-pckl_tr = load_pkls('/fast_storage/hwihun/pkls/folder35177_resample_train.pklv4',10000,0)
+# print(len(load_pkls('/home/lengjingcheng/codes/BlindHarmony/data/SALD/144-176/target_train.pklv4')))
+# pckl = load_pkls('/fast_storage/hwihun/pkls/folder35177_resample_val.pklv4',10000,0)
+pckl = load_pkls('./data/SALD/144-176/all493/folder35177_val.pklv4', 10000, 0)
+# pckl_tr = load_pkls('/fast_storage/hwihun/pkls/folder35177_resample_train.pklv4',10000,0)
+pckl_tr = load_pkls('./data/SALD/144-176/all493/folder35177_train.pklv4',10000,0)
 ref = np.zeros([144, 176, 50])
-for i in range(0,10000):
+
+n_samples = len(pckl_tr)          # ← 实际加载到的样本数
+print(f"Loaded {len(pckl_tr)} {len(pckl)}samples")
+for i in range(n_samples):        # ← 用实际长度
+# for i in range(0,10000):
     slice = pckl_tr[i]
     ref[:,:,i%50:i%50+1] += (slice-np.min(slice))/(np.max(slice)-np.min(slice))/200
+
+# NameError: name 'batch' is not defined
+batch = 50          # 每批同时处理 50 张
 
 num = 10
 init = ref
@@ -224,15 +250,26 @@ alpha = 0.001
 beta_fidel = 1000.0
 beta_grad = 0.001
 
-mode = 'exp'
-
+# mode = 'gamma07'
+mode              = args.mode
+imgs_source_raw = []  # 新增这行：保存施加变换后的原始模拟源域
 imgs_har = []
 for ze in tqdm(range(int(len(pckl)/batch))):
     img_sc,gt = gen_sc(pckl,ze,batch,mode)
+
+    # 新增：将当前批次的模拟源域切片存入列表
+    for i in range(batch):
+        imgs_source_raw.append(img_sc[:,:,i])  # img_sc是施加变换后的模拟源域
     
     init = ref
     img_BlindHarmony = BlindHarmony(img_sc,model,alpha,beta_fidel,beta_grad,num,init,gt)
     for i in range(batch):
         imgs_har.append(img_BlindHarmony[:,:,i])
 
-to_pklv4(imgs_har, f'./inf_simul_data/harmonized_pro_{mode}_alpha1_{alpha}_fidel_{beta_fidel}_grad_{beta_grad}_num_{num}.pklv4', vebose=True)
+name = os.path.basename(run_dir)+"_folder35177_val"
+to_pklv4(imgs_har, f'./inf_simul_data/{name}_harmonized_pro_{mode}_alpha1_{alpha}_fidel_{beta_fidel}_grad_{beta_grad}_num_{num}.pklv4', vebose=True)
+
+# 新增：保存模拟源域切片
+to_pklv4(imgs_source_raw, f'./inf_simul_data/{name}_source_raw_{mode}.pklv4',vebose=True)
+
+print(f"harmonized 和 模拟源域切片已保存至： python PSNR_SSIM.py  --harmonized ./inf_simul_data/{name}_harmonized_pro_{mode}_alpha1_{alpha}_fidel_{beta_fidel}_grad_{beta_grad}_num_{num}.pklv4 --source ./inf_simul_data/{name}_source_raw_{mode}.pklv4")  # 可选：打印保存路径
